@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}Progress - NutriTrack{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1 class="display-5">
+                <i class="fas fa-chart-line text-primary"></i> Your Progress
+            </h1>
+            <p class="text-muted">Track your weight journey over time</p>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="{% url 'progress:log' %}" class="btn btn-success mb-2">
+                <i class="fas fa-plus"></i> Log Weight
+            </a>
+            <a href="{% url 'progress:export' %}" class="btn btn-outline-primary mb-2">
+                <i class="fas fa-download"></i> Export CSV
+            </a>
+        </div>
+    </div>
+    
+    {% if entries %}
+    <!-- Chart -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body p-4">
+            <h4 class="card-title mb-4">Weight Trend</h4>
+            <canvas id="weightChart" height="80"></canvas>
+        </div>
+    </div>
+    
+    <!-- Recent Entries -->
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+            <h4 class="card-title mb-4">Recent Entries</h4>
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Weight (kg)</th>
+                            <th>Notes</th>
+                            <th>Logged</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for entry in entries|slice:":10" %}
+                        <tr>
+                            <td><strong>{{ entry.log_date }}</strong></td>
+                            <td><span class="badge bg-primary">{{ entry.weight_kg }} kg</span></td>
+                            <td>{{ entry.notes|default:"—" }}</td>
+                            <td class="text-muted small">{{ entry.created_at|date:"M d, Y" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="text-center">
+                <a href="{% url 'progress:history' %}" class="btn btn-outline-primary">View Full History</a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="alert alert-info text-center py-5">
+        <i class="fas fa-info-circle fa-3x mb-3"></i>
+        <h4>No weight entries yet</h4>
+        <p>Start tracking your progress by logging your first weight entry</p>
+        <a href="{% url 'progress:log' %}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Log Your First Weight
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% if entries %}
+<script>
+    const chartData = JSON.parse('{{ chart_data|escapejs }}');
+    document.addEventListener('DOMContentLoaded', function() {
+        renderWeightChart(chartData);
+    });
+</script>
+{% endif %}
+{% endblock %}

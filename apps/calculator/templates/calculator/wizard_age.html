@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block title %}Age Group - Calculator{% endblock %}
+
+{% block extra_css %}
+<style>
+    .progress { height: 8px; border-radius: 10px; }
+    .age-card { cursor: pointer; display: block; position: relative; }
+    .age-card input[type="radio"] { position: absolute; opacity: 0; }
+    .age-card .card-content {
+        background: white;
+        border: 3px solid #e5e7eb;
+        border-radius: 15px;
+        padding: 2rem;
+        text-align: center;
+        transition: all 0.3s ease;
+        height: 100%;
+    }
+    .age-card:hover .card-content {
+        border-color: #14b8a6;
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(20, 184, 166, 0.2);
+    }
+    .age-card input[type="radio"]:checked + .card-content {
+        border-color: #14b8a6;
+        background: linear-gradient(135deg, #14b8a6 0%, #0f9e8e 100%);
+        color: white;
+    }
+    .age-card input[type="radio"]:checked + .card-content i,
+    .age-card input[type="radio"]:checked + .card-content h4,
+    .age-card input[type="radio"]:checked + .card-content p {
+        color: white;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="wizard-container" style="max-width: 900px; margin: 0 auto;">
+        <div class="progress mb-4">
+            <div class="progress-bar bg-primary" style="width: 20%">Step 1 of 5</div>
+        </div>
+        
+        <div class="text-center mb-4">
+            <h2>What's Your Age Group?</h2>
+            <p class="text-muted">This helps us calculate your calorie needs accurately</p>
+        </div>
+        
+        <form method="post">
+            {% csrf_token %}
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="age-card">
+                        <input type="radio" name="age_group" value="16-29" required>
+                        <div class="card-content">
+                            <i class="fas fa-user-graduate fa-3x text-primary mb-3"></i>
+                            <h4>16-29 years</h4>
+                            <p>Young Adult</p>
+                        </div>
+                    </label>
+                </div>
+                
+                <div class="col-md-6">
+                    <label class="age-card">
+                        <input type="radio" name="age_group" value="30-49" required>
+                        <div class="card-content">
+                            <i class="fas fa-user-tie fa-3x text-success mb-3"></i>
+                            <h4>30-49 years</h4>
+                            <p>Adult</p>
+                        </div>
+                    </label>
+                </div>
+                
+                <div class="col-md-6">
+                    <label class="age-card">
+                        <input type="radio" name="age_group" value="50-69" required>
+                        <div class="card-content">
+                            <i class="fas fa-user fa-3x text-info mb-3"></i>
+                            <h4>50-69 years</h4>
+                            <p>Mature Adult</p>
+                        </div>
+                    </label>
+                </div>
+                
+                <div class="col-md-6">
+                    <label class="age-card">
+                        <input type="radio" name="age_group" value="70+" required>
+                        <div class="card-content">
+                            <i class="fas fa-user-md fa-3x text-warning mb-3"></i>
+                            <h4>70+ years</h4>
+                            <p>Senior</p>
+                        </div>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-primary btn-lg px-5">
+                    Next <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

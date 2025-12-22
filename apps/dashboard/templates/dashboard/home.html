@@ -1,0 +1,201 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - NutriTrack{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row mb-4">
+        <div class="col-12">
+<h1 class="display-5">Welcome back, {{ user.first_name }}</h1>
+            <p class="text-muted">Here's your nutrition overview</p>
+        </div>
+    </div>
+    
+    <!-- Stats Cards -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1">Current Weight</p>
+                            <h3 class="mb-0">{{ profile.current_weight_kg }} kg</h3>
+                        </div>
+                        <i class="fas fa-weight fa-2x text-primary"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1">Target Weight</p>
+                            <h3 class="mb-0">{{ profile.target_weight_kg }} kg</h3>
+                        </div>
+                        <i class="fas fa-bullseye fa-2x text-success"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1">Height</p>
+                            <h3 class="mb-0">{{ profile.height_cm }} cm</h3>
+                        </div>
+                        <i class="fas fa-ruler-vertical fa-2x text-info"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1">Activity</p>
+                            <h6 class="mb-0">{{ profile.get_activity_level_display|truncatewords:2 }}</h6>
+                        </div>
+                        <i class="fas fa-running fa-2x text-warning"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Calorie Target Card -->
+    {% if calculation %}
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h4 class="card-title mb-4">
+                        <i class="fas fa-fire text-warning"></i> Your Calorie Targets
+                    </h4>
+                    <div class="row text-center">
+                        <div class="col-md-4">
+                            <div class="p-3 bg-light rounded">
+                                <p class="text-muted mb-1">BMR</p>
+                                <h3 class="text-primary">{{ calculation.bmr }}</h3>
+                                <small class="text-muted">cal/day</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-3 bg-light rounded">
+                                <p class="text-muted mb-1">TDEE</p>
+                                <h3 class="text-success">{{ calculation.tdee }}</h3>
+                                <small class="text-muted">cal/day</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-3 bg-light rounded">
+                                <p class="text-muted mb-1">Target</p>
+                                <h3 class="text-danger">{{ calculation.target_calories }}</h3>
+                                <small class="text-muted">cal/day</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-3">
+                        <span class="badge bg-primary">{{ profile.get_goal_type_display }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tip of the Day -->
+        <div class="col-md-4">
+            <div class="card shadow-sm bg-info text-white h-100">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fas fa-lightbulb"></i> Tip of the Day
+                    </h5>
+                    {% if tip_of_day %}
+                        <h6 class="mt-3">{{ tip_of_day.title }}</h6>
+                        <p class="small">{{ tip_of_day.content|truncatewords:20 }}</p>
+                        <a href="{% url 'content:tips' %}" class="btn btn-light btn-sm">View All Tips</a>
+                    {% else %}
+                        <p>Stay hydrated and keep moving!</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    
+    <!-- Quick Actions -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h4 class="mb-3">Quick Actions</h4>
+        </div>
+        <div class="col-md-3 mb-3">
+            <a href="{% url 'calculator:start' %}" class="btn btn-outline-primary w-100 py-3 text-decoration-none">
+                <i class="fas fa-calculator fa-2x d-block mb-2"></i>
+                Re-calculate
+            </a>
+        </div>
+        <div class="col-md-3 mb-3">
+            <a href="{% url 'progress:log' %}" class="btn btn-outline-success w-100 py-3 text-decoration-none">
+                <i class="fas fa-plus fa-2x d-block mb-2"></i>
+                Log Weight
+            </a>
+        </div>
+        <div class="col-md-3 mb-3">
+            <a href="{% url 'progress:view' %}" class="btn btn-outline-info w-100 py-3 text-decoration-none">
+                <i class="fas fa-chart-line fa-2x d-block mb-2"></i>
+                View Progress
+            </a>
+        </div>
+        <div class="col-md-3 mb-3">
+            <a href="{% url 'dashboard:profile' %}" class="btn btn-outline-warning w-100 py-3 text-decoration-none">
+                <i class="fas fa-user fa-2x d-block mb-2"></i>
+                Edit Profile
+            </a>
+        </div>
+    </div>
+    
+    <!-- Recent Weight Entries -->
+    {% if recent_weights %}
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h4 class="card-title mb-4">
+                        <i class="fas fa-history"></i> Recent Weight Entries
+                    </h4>
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Weight</th>
+                                    <th>Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for entry in recent_weights %}
+                                <tr>
+                                    <td>{{ entry.log_date }}</td>
+                                    <td><strong>{{ entry.weight_kg }} kg</strong></td>
+                                    <td>{{ entry.notes|default:"—" }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="text-center">
+                        <a href="{% url 'progress:history' %}" class="btn btn-sm btn-outline-primary">View All</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

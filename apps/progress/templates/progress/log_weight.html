@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}Log Weight - NutriTrack{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body p-5">
+                    <h2 class="card-title mb-4 text-center">
+                        <i class="fas fa-weight text-success"></i> Log Your Weight
+                    </h2>
+                    
+                    <form method="post" id="weightForm">
+                        {% csrf_token %}
+                        
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Weight (kg) <span class="text-danger">*</span></label>
+                            <input type="number" name="weight_kg" class="form-control form-control-lg" 
+                                   placeholder="e.g., 75.5" step="0.1" min="1" max="500" required autofocus>
+                            <small class="text-muted">Enter weight between 1-500 kg</small>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Date <span class="text-danger">*</span></label>
+                            <input type="date" name="log_date" class="form-control" 
+                                   value="{% now 'Y-m-d' %}" max="{% now 'Y-m-d' %}" required>
+                            <small class="text-muted">Cannot select future dates</small>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Notes (Optional)</label>
+                            <textarea name="notes" class="form-control" rows="3" maxlength="500"
+                                      placeholder="e.g., After morning workout, Before breakfast"></textarea>
+                            <small class="text-muted">Max 500 characters</small>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-success w-100 py-3" id="submitBtn">
+                            <i class="fas fa-check"></i> Log Weight
+                        </button>
+                    </form>
+                    
+                    <div class="text-center mt-3">
+                        <a href="{% url 'progress:view' %}" class="text-decoration-none">
+                            <i class="fas fa-chart-line"></i> View Progress
+                        </a>
+                        <span class="mx-2">|</span>
+                        <a href="{% url 'progress:history' %}" class="text-decoration-none">
+                            <i class="fas fa-history"></i> View History
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('weightForm');
+        const submitBtn = document.getElementById('submitBtn');
+        
+        form.addEventListener('submit', function() {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Saving...';
+        });
+    });
+</script>
+{% endblock %}

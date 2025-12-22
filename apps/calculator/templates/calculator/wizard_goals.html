@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block title %}Goal - Calculator{% endblock %}
+
+{% block extra_css %}
+<style>
+    .goal-card { cursor: pointer; display: block; position: relative; }
+    .goal-card input[type="radio"] { position: absolute; opacity: 0; }
+    .goal-card .card-content {
+        background: white;
+        border: 3px solid #e5e7eb;
+        border-radius: 15px;
+        padding: 2.5rem 1.5rem;
+        transition: all 0.3s ease;
+        height: 100%;
+    }
+    .goal-card:hover .card-content {
+        border-color: #14b8a6;
+        transform: translateY(-5px);
+    }
+    .goal-card input[type="radio"]:checked + .card-content {
+        border-color: #14b8a6;
+        background: linear-gradient(135deg, #14b8a6 0%, #0f9e8e 100%);
+        color: white;
+    }
+    .goal-card input[type="radio"]:checked + .card-content i,
+    .goal-card input[type="radio"]:checked + .card-content h4,
+    .goal-card input[type="radio"]:checked + .card-content p {
+        color: white !important;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="wizard-container" style="max-width: 900px; margin: 0 auto;">
+        <div class="progress mb-4">
+            <div class="progress-bar bg-primary" style="width: 100%">Step 5 of 5</div>
+        </div>
+        
+        <div class="text-center mb-4">
+            <h2>What's Your Goal?</h2>
+            <p class="text-muted">Choose your primary fitness objective</p>
+        </div>
+        
+        <form method="post">
+            {% csrf_token %}
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="goal-card">
+                        <input type="radio" name="goal" value="lose" required>
+                        <div class="card-content text-center">
+                            <i class="fas fa-weight fa-3x text-danger mb-3"></i>
+                            <h4>Lose Weight</h4>
+                            <p class="text-muted">Create a calorie deficit</p>
+                        </div>
+                    </label>
+                </div>
+                
+                <div class="col-md-4">
+                    <label class="goal-card">
+                        <input type="radio" name="goal" value="maintain" required>
+                        <div class="card-content text-center">
+                            <i class="fas fa-balance-scale fa-3x text-success mb-3"></i>
+                            <h4>Maintain Weight</h4>
+                            <p class="text-muted">Stay at current weight</p>
+                        </div>
+                    </label>
+                </div>
+                
+                <div class="col-md-4">
+                    <label class="goal-card">
+                        <input type="radio" name="goal" value="gain" required>
+                        <div class="card-content text-center">
+                            <i class="fas fa-dumbbell fa-3x text-primary mb-3"></i>
+                            <h4>Gain Weight</h4>
+                            <p class="text-muted">Build muscle mass</p>
+                        </div>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <a href="{% url 'calculator:step' 4 %}" class="btn btn-outline-secondary btn-lg px-4 me-2">
+                    <i class="fas fa-arrow-left"></i> Previous
+                </a>
+                <button type="submit" class="btn btn-success btn-lg px-5">
+                    <i class="fas fa-check"></i> Calculate
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

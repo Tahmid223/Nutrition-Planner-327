@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - NutriTrack{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section text-white">
+    <div class="container text-center py-5">
+        <h1 class="display-4 fw-bold mb-3">Track Your Nutrition Journey</h1>
+        <p class="lead mb-4">Personalized calorie tracking and insights to help you reach your goals</p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a href="{% url 'accounts:register' %}" class="btn btn-light btn-lg px-4">Get Started</a>
+            <a href="{% url 'accounts:login' %}" class="btn btn-outline-light btn-lg px-4">Sign In</a>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="container my-5">
+    <div class="row text-center mb-5">
+        <div class="col-12">
+            <h2 class="fw-bold mb-3">Everything You Need</h2>
+            <p class="text-muted">Simple tools to track and improve your nutrition</p>
+        </div>
+    </div>
+    
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="feature-card text-center">
+                <i class="fas fa-calculator fa-3x text-primary mb-3"></i>
+                <h3 class="h5 fw-bold">Calorie Calculator</h3>
+                <p class="text-muted">Get personalized daily calorie recommendations based on your goals and activity level</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card text-center">
+                <i class="fas fa-chart-line fa-3x text-success mb-3"></i>
+                <h3 class="h5 fw-bold">Progress Tracking</h3>
+                <p class="text-muted">Log your weight and visualize your journey with intuitive charts</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card text-center">
+                <i class="fas fa-apple-alt fa-3x text-warning mb-3"></i>
+                <h3 class="h5 fw-bold">Nutrition Tips</h3>
+                <p class="text-muted">Get expert advice tailored to your specific health goals</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA Section -->
+<div class="bg-light py-5 mt-5">
+    <div class="container text-center">
+        <h2 class="fw-bold mb-4">Ready to start?</h2>
+        <p class="lead text-muted mb-4">Join NutriTrack today and take control of your nutrition</p>
+        <a href="{% url 'accounts:register' %}" class="btn btn-primary btn-lg px-5">Create Free Account</a>
+    </div>
+</div>
+{% endblock %}

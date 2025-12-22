@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard - NutriTrack{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-5">
+    <h1 class="display-5 mb-4">
+        <i class="fas fa-tachometer-alt text-primary"></i> Admin Dashboard
+    </h1>
+    
+    <!-- Stats Cards -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="card shadow-sm bg-primary text-white">
+                <div class="card-body text-center p-4">
+                    <i class="fas fa-users fa-3x mb-3"></i>
+                    <h3>{{ total_users }}</h3>
+                    <p class="mb-0">Total Users</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3">
+            <div class="card shadow-sm bg-success text-white">
+                <div class="card-body text-center p-4">
+                    <i class="fas fa-check-circle fa-3x mb-3"></i>
+                    <h3>{{ verified_users }}</h3>
+                    <p class="mb-0">Verified Users</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3">
+            <div class="card shadow-sm bg-info text-white">
+                <div class="card-body text-center p-4">
+                    <i class="fas fa-chart-line fa-3x mb-3"></i>
+                    <h3>{{ active_users }}</h3>
+                    <p class="mb-0">Active (7 days)</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3">
+            <div class="card shadow-sm bg-warning text-white">
+                <div class="card-body text-center p-4">
+                    <i class="fas fa-calculator fa-3x mb-3"></i>
+                    <h3>{{ total_calculations }}</h3>
+                    <p class="mb-0">Calculations</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Goal Distribution -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h4 class="card-title mb-4">Goal Distribution</h4>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Goal</th>
+                                <th>Users</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for stat in goal_stats %}
+                            <tr>
+                                <td>{{ stat.goal_type|capfirst }}</td>
+                                <td><span class="badge bg-primary">{{ stat.count }}</span></td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="2" class="text-center text-muted">No data yet</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h4 class="card-title mb-4">Quick Links</h4>
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'admindash:users' %}" class="btn btn-outline-primary">
+                            <i class="fas fa-users"></i> Manage Users
+                        </a>
+                        <a href="{% url 'admindash:analytics' %}" class="btn btn-outline-info">
+                            <i class="fas fa-chart-bar"></i> View Analytics
+                        </a>
+                        <a href="{% url 'admindash:content' %}" class="btn btn-outline-success">
+                            <i class="fas fa-edit"></i> Manage Content
+                        </a>
+                        <a href="/admin/" class="btn btn-outline-secondary">
+                            <i class="fas fa-cog"></i> Django Admin
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

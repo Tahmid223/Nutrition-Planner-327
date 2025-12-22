@@ -1,0 +1,192 @@
+/* Wizard Styles - Natural Design */
+
+.wizard-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Progress Bar */
+.progress {
+    height: 6px;
+    border-radius: 10px;
+    background-color: #e9ecef;
+}
+
+.progress-bar {
+    border-radius: 10px;
+    background-color: #2d7a5f;
+    transition: width 0.3s;
+}
+
+/* Age Group Cards */
+.age-card {
+    cursor: pointer;
+    display: block;
+    position: relative;
+}
+
+.age-card input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+}
+
+.age-card .card-content {
+    background: white;
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.2s;
+    height: 100%;
+}
+
+.age-card:hover .card-content {
+    border-color: #2d7a5f;
+    box-shadow: 0 4px 12px rgba(45, 122, 95, 0.15);
+}
+
+.age-card input[type="radio"]:checked + .card-content {
+    border-color: #2d7a5f;
+    background: #e8f5f0;
+    border-width: 2px;
+}
+
+.age-card input[type="radio"]:checked + .card-content i {
+    color: #2d7a5f !important;
+}
+
+/* Gender Cards */
+.gender-card {
+    cursor: pointer;
+    display: block;
+    position: relative;
+}
+
+.gender-card input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+}
+
+.gender-card .card-content {
+    background: white;
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    padding: 3rem 2rem;
+    text-align: center;
+    transition: all 0.2s;
+}
+
+.gender-card:hover .card-content {
+    border-color: #2d7a5f;
+    box-shadow: 0 4px 12px rgba(45, 122, 95, 0.15);
+}
+
+.gender-card input[type="radio"]:checked + .card-content {
+    border-color: #2d7a5f;
+    background: #e8f5f0;
+}
+
+.gender-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+/* Activity List */
+.activity-list {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.activity-item {
+    cursor: pointer;
+    display: block;
+    position: relative;
+    margin-bottom: 1rem;
+}
+
+.activity-item input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+}
+
+.activity-item .activity-content {
+    background: white;
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    padding: 1.25rem;
+    transition: all 0.2s;
+}
+
+.activity-item:hover .activity-content {
+    border-color: #2d7a5f;
+    box-shadow: 0 2px 8px rgba(45, 122, 95, 0.1);
+}
+
+.activity-item input[type="radio"]:checked + .activity-content {
+    border-color: #2d7a5f;
+    background: #e8f5f0;
+}
+
+/* Goal Cards */
+.goal-card {
+    cursor: pointer;
+    display: block;
+    position: relative;
+}
+
+.goal-card input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+}
+
+.goal-card .card-content {
+    background: white;
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    padding: 2rem 1.5rem;
+    transition: all 0.2s;
+    height: 100%;
+    text-align: center;
+}
+
+.goal-card:hover .card-content {
+    border-color: #2d7a5f;
+    box-shadow: 0 4px 12px rgba(45, 122, 95, 0.15);
+}
+
+.goal-card input[type="radio"]:checked + .card-content {
+    border-color: #2d7a5f;
+    background: #e8f5f0;
+}
+
+.goal-card input[type="radio"]:checked + .card-content i {
+    color: #2d7a5f !important;
+}
+
+/* Remove excessive styling */
+.goal-card h4,
+.age-card h4 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .wizard-container {
+        padding: 1rem;
+    }
+    
+    .age-card .card-content,
+    .goal-card .card-content {
+        padding: 1.5rem;
+    }
+    
+    .gender-card .card-content {
+        padding: 2rem 1.5rem;
+    }
+    
+    .gender-icon {
+        font-size: 3rem;
+    }
+}

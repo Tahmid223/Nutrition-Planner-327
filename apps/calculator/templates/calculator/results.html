@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}Your Results - NutriTrack{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4"> Your Personalized Results</h1>
+        <p class="lead text-muted">Based on your profile and goals</p>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center p-4">
+                    <i class="fas fa-fire fa-3x text-warning mb-3"></i>
+                    <h3 class="card-title">BMR</h3>
+                    <h2 class="text-primary">{{ calculation.bmr }}</h2>
+                    <p class="text-muted">Basal Metabolic Rate<br>Calories burned at rest</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center p-4">
+                    <i class="fas fa-running fa-3x text-info mb-3"></i>
+                    <h3 class="card-title">TDEE</h3>
+                    <h2 class="text-primary">{{ calculation.tdee }}</h2>
+                    <p class="text-muted">Total Daily Energy<br>Including activity</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100 bg-primary text-white">
+                <div class="card-body text-center p-4">
+                    <i class="fas fa-bullseye fa-3x mb-3"></i>
+                    <h3 class="card-title">Target Calories</h3>
+                    <h2>{{ calculation.target_calories }}</h2>
+                    <p>Daily calorie goal<br>to reach your target</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="alert alert-info">
+        <h5><i class="fas fa-info-circle"></i> What This Means</h5>
+        <p class="mb-0">
+            {% if profile.goal_type == 'lose' %}
+                To lose weight, aim for <strong>{{ calculation.target_calories }} calories per day</strong>. 
+                This creates a 500-calorie deficit for healthy weight loss of about 0.5kg per week.
+            {% elif profile.goal_type == 'gain' %}
+                To gain weight, aim for <strong>{{ calculation.target_calories }} calories per day</strong>. 
+                This creates a 500-calorie surplus for healthy weight gain of about 0.5kg per week.
+            {% else %}
+                To maintain your current weight, aim for <strong>{{ calculation.target_calories }} calories per day</strong>.
+            {% endif %}
+        </p>
+    </div>
+    
+    <div class="text-center mt-4">
+        <a href="{% url 'dashboard:home' %}" class="btn btn-primary btn-lg px-5">
+            <i class="fas fa-tachometer-alt"></i> Go to Dashboard
+        </a>
+        <a href="{% url 'progress:log' %}" class="btn btn-success btn-lg px-5 ms-2">
+            <i class="fas fa-plus"></i> Log Weight
+        </a>
+    </div>
+</div>
+{% endblock %}

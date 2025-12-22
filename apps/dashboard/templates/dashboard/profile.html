@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile - NutriTrack{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <i class="fas fa-user-circle fa-5x text-primary"></i>
+                    </div>
+                    <h4>{{ user.get_full_name }}</h4>
+                    <p class="text-muted">@{{ user.username }}</p>
+                    <p class="small">
+                        <i class="fas fa-envelope"></i> {{ user.email }}
+                        {% if user.is_email_verified %}
+                            <span class="badge bg-success ms-2">Verified</span>
+                        {% else %}
+                            <span class="badge bg-warning ms-2">Not Verified</span>
+                        {% endif %}
+                    </p>
+                    <hr>
+                    <p class="text-muted small">Member since {{ user.date_joined|date:"M Y" }}</p>
+                    <a href="{% url 'dashboard:edit_profile' %}" class="btn btn-primary w-100">
+                        <i class="fas fa-edit"></i> Edit Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-body p-4">
+                    <h4 class="card-title mb-4">
+                        <i class="fas fa-info-circle text-primary"></i> Personal Information
+                    </h4>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="text-muted small">Age Group</label>
+                            <p class="fw-bold">{{ profile.get_age_group_display }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="text-muted small">Gender</label>
+                            <p class="fw-bold">{{ profile.get_gender_display }}</p>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="text-muted small">Height</label>
+                            <p class="fw-bold">{{ profile.height_cm }} cm</p>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="text-muted small">Current Weight</label>
+                            <p class="fw-bold">{{ profile.current_weight_kg }} kg</p>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="text-muted small">Target Weight</label>
+                            <p class="fw-bold">{{ profile.target_weight_kg }} kg</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label class="text-muted small">Activity Level</label>
+                            <p class="fw-bold">{{ profile.get_activity_level_display }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="text-muted small">Goal</label>
+                            <p><span class="badge bg-primary">{{ profile.get_goal_type_display }}</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            {% if calculations %}
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h4 class="card-title mb-4">
+                        <i class="fas fa-history text-success"></i> Calculation History
+                    </h4>
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>BMR</th>
+                                    <th>TDEE</th>
+                                    <th>Target</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for calc in calculations %}
+                                <tr>
+                                    <td>{{ calc.calculated_at|date:"M d, Y" }}</td>
+                                    <td>{{ calc.bmr }}</td>
+                                    <td>{{ calc.tdee }}</td>
+                                    <td><strong>{{ calc.target_calories }}</strong></td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
